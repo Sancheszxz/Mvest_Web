@@ -1,17 +1,17 @@
 package com.mvest.ui;
 
-import com.mvest.service.UsuarioService; // MUDOU: Importa o Service, não o DAO
+import com.mvest.service.UsuarioService; 
 import com.mvest.model.Usuario;
 
 import javax.swing.*;
 import java.awt.*;
-// Não precisamos mais importar java.sql.SQLException, pois a UI não deve saber de SQL
+
 
 public class LoginFrame extends JFrame {
 
     private JTextField userField;
     private JPasswordField passField;
-    private UsuarioService usuarioService; // MUDOU: Variável agora é do Service
+    private UsuarioService usuarioService; 
 
     public LoginFrame() {
         setTitle("MVEST - Acesso ao Sistema");
@@ -28,7 +28,7 @@ public class LoginFrame extends JFrame {
         JLabel titleLabel = new JLabel("Acesso ao sistema MVEST", SwingConstants.CENTER);
         titleLabel.setFont(new Font("Arial", Font.BOLD, 16));
 
-        // MUDOU: Instanciamos a camada de Serviço
+        
         this.usuarioService = new UsuarioService();
         
         gbc.gridx = 0;
@@ -68,18 +68,14 @@ public class LoginFrame extends JFrame {
         String password = new String(passField.getPassword());
 
         try {
-            // MUDOU: Chamamos o Service. Ele valida campos vazios e checa senha.
-            // Se algo der errado, ele lança uma Exception que cai no catch abaixo.
+            
             Usuario usuarioAutenticado = usuarioService.autenticar(username, password);
 
-            // Se chegou aqui, o login foi sucesso
             dispose();
             MainFrame mainFrame = new MainFrame(usuarioAutenticado);
             mainFrame.setVisible(true);
 
         } catch (Exception ex) {
-            // MUDOU: Capturamos 'Exception' genérica que vem do Service.
-            // A mensagem (ex.getMessage()) virá personalizada: "Senha vazia", "Usuário inválido", etc.
             JOptionPane.showMessageDialog(this,
                     ex.getMessage(),
                     "Atenção",

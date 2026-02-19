@@ -3,7 +3,7 @@ package com.mvest.ui;
 import com.mvest.model.Usuario;
 import com.mvest.ui.diretoria.DashboardDiretoriaPanel;
 import com.mvest.ui.diretoria.RelatoriosPanel;
-import com.mvest.ui.gestao.FornecedoresPanel; // novo painel
+import com.mvest.ui.gestao.FornecedoresPanel; 
 import com.mvest.ui.gestao.GestaoMateriaisPanel;
 import com.mvest.ui.operador.ControleEstoquePanel;
 import com.mvest.ui.solicitacoes.SolicitacoesPanel;

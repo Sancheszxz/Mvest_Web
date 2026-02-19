@@ -12,15 +12,14 @@ public class UsuarioService {
     }
 
     public Usuario autenticar(String username, String senha) throws Exception {
-        // Regra de validação (Logic)
+        
         if (username == null || username.trim().isEmpty()) {
             throw new Exception("O usuário deve ser informado.");
         }
         if (senha == null || senha.trim().isEmpty()) {
             throw new Exception("A senha deve ser informada.");
         }
-        
-        // Chamada ao banco (Data Access)
+
         Usuario usuario = usuarioDAO.autenticar(username, senha);
         
         if (usuario == null) {

@@ -20,7 +20,7 @@ public class SolicitacaoService {
     }
 
     public void registrarSolicitacao(Solicitacao solicitacao, Map<Material, Integer> itens) throws Exception {
-        // Validação de Regra de Negócio
+        
         if (solicitacao.getEscola() == null || solicitacao.getEscola().isEmpty()) {
             throw new Exception("O nome da escola é obrigatório.");
         }
@@ -31,12 +31,11 @@ public class SolicitacaoService {
         Connection conn = null;
         try {
             conn = DatabaseConnection.getConnection();
-            conn.setAutoCommit(false); // Inicia Transação
+            conn.setAutoCommit(false); 
 
-            // 1. Salva a Solicitação (Cabeçalho)
             int idSolicitacao = solicitacaoDAO.inserir(solicitacao, conn);
 
-            // 2. Salva os Itens
+            
             for (Map.Entry<Material, Integer> entry : itens.entrySet()) {
                 Material material = entry.getKey();
                 int quantidade = entry.getValue();
@@ -45,11 +44,11 @@ public class SolicitacaoService {
                 itemDAO.inserir(ms, conn);
             }
 
-            conn.commit(); // Confirma tudo se não houve erro
+            conn.commit(); 
             
         } catch (Exception e) {
             if (conn != null) {
-                conn.rollback(); // Desfaz tudo se houver erro
+                conn.rollback(); 
             }
             throw new Exception("Erro ao processar solicitação: " + e.getMessage());
         } finally {

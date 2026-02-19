@@ -2,8 +2,8 @@ package com.mvest.ui.solicitacoes;
 
 import com.mvest.model.Material;
 import com.mvest.model.Solicitacao;
-import com.mvest.service.MaterialService; // Novo Import
-import com.mvest.service.SolicitacaoService; // Novo Import
+import com.mvest.service.MaterialService; 
+import com.mvest.service.SolicitacaoService; 
 
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
@@ -40,7 +40,7 @@ public class NovaSolicitacaoDialog extends JDialog {
     private JTable materiaisSolicitadosTable;
     private DefaultTableModel tableModel;
     
-    // Serviços (Camada de Negócio)
+    
     private SolicitacaoService solicitacaoService;
     private MaterialService materialService;
 
@@ -48,7 +48,7 @@ public class NovaSolicitacaoDialog extends JDialog {
         super(owner, "Registrar Nova Solicitação", true);
         this.parentPanel = parentPanel;
         
-        // Inicializa os Services
+        
         this.solicitacaoService = new SolicitacaoService();
         this.materialService = new MaterialService();
         
@@ -109,7 +109,7 @@ public class NovaSolicitacaoDialog extends JDialog {
     
     private void carregarMateriaisDisponiveis() {
         try {
-            // MUDOU: Usa o Service, não o DAO diretamente
+            
             materialService.listarTodos().forEach(materialComboBox::addItem);
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Erro ao carregar materiais: " + ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
@@ -121,7 +121,7 @@ public class NovaSolicitacaoDialog extends JDialog {
         int quantidade = (int) quantidadeSpinner.getValue();
 
         if (materialSelecionado != null) {
-            // Verifica se já existe na tabela (opcional, melhoria de UX)
+            
             for(int i=0; i<tableModel.getRowCount(); i++) {
                 Material m = (Material) tableModel.getValueAt(i, 0);
                 if(m.getId() == materialSelecionado.getId()) {
@@ -139,18 +139,18 @@ public class NovaSolicitacaoDialog extends JDialog {
     }
     
     private void salvarSolicitacao() {
-        // Validação de UI Básica
+        
         if (escolaField.getText().trim().isEmpty() || tableModel.getRowCount() == 0) {
             JOptionPane.showMessageDialog(this, "O nome da escola e ao menos um material são obrigatórios.", "Erro de Validação", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
         try {
-            // 1. Prepara o Objeto Solicitação (Header)
+            
             Date data = new SimpleDateFormat("dd/MM/yyyy").parse(dataField.getText());
             Solicitacao novaSolicitacao = new Solicitacao(0, data, escolaField.getText(), "Pendente");
 
-            // 2. Prepara os Itens (Converte a Tabela Visual para um Mapa de Dados)
+            
             Map<Material, Integer> itensParaSalvar = new HashMap<>();
             
             for (int i = 0; i < tableModel.getRowCount(); i++) {
@@ -159,20 +159,18 @@ public class NovaSolicitacaoDialog extends JDialog {
                 itensParaSalvar.put(material, quantidade);
             }
 
-            // 3. Chama o Service
-            // O Service cuidará de abrir transação, salvar cabeçalho, salvar itens e fazer commit.
+            
             solicitacaoService.registrarSolicitacao(novaSolicitacao, itensParaSalvar);
             
-            // 4. Sucesso
+            
             JOptionPane.showMessageDialog(this, "Solicitação registrada com sucesso!");
             parentPanel.loadSolicitacoes();
             dispose();
 
         } catch (Exception ex) {
-            // Tratamento de Erro Unificado
-            // Se der erro de SQL ou de Regra de Negócio no Service, cai aqui.
+            
             JOptionPane.showMessageDialog(this, "Erro ao registrar: " + ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
-            ex.printStackTrace(); // Útil para debug no console
+            ex.printStackTrace(); 
         }
     }
 }
